@@ -116,6 +116,14 @@ switch_config() {
         claude)
             local config_file="$CONFIG_DIR/claude/${name}.json"
             if [ -f "$config_file" ]; then
+                # ✅ 修复：检查并处理 config.json（优先级高于settings.json）
+                if [ -f "$CLAUDE_DIR/config.json" ]; then
+                    echo -e "${YELLOW}⚠${NC} 检测到 config.json 文件（优先级高于 settings.json）"
+                    echo -e "${YELLOW}⚠${NC} 正在备份并删除 config.json 以确保切换生效..."
+                    mv "$CLAUDE_DIR/config.json" "$CLAUDE_DIR/config.json.backup.$(date +%Y%m%d_%H%M%S)"
+                    echo -e "${GREEN}✓${NC} config.json 已备份并移除"
+                fi
+
                 # 备份当前配置
                 if [ -f "$CLAUDE_DIR/settings.json" ]; then
                     cp "$CLAUDE_DIR/settings.json" "$CLAUDE_DIR/settings.json.backup.$(date +%Y%m%d_%H%M%S)"

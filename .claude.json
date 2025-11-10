@@ -1,5 +1,5 @@
 {
-  "numStartups": 190,
+  "numStartups": 194,
   "installMethod": "global",
   "autoUpdates": true,
   "tipsHistory": {
@@ -14,7 +14,10 @@
     "prompt-queue": 187,
     "enter-to-steer-in-relatime": 187,
     "todo-list": 189,
-    "# for memory": 189
+    "# for memory": 189,
+    "install-github-app": 191,
+    "permissions": 192,
+    "drag-and-drop-images": 193
   },
   "cachedStatsigGates": {
     "tengu_disable_bypass_permissions_mode": false,
@@ -54,6 +57,30 @@
       "lastTotalCacheCreationInputTokens": 0,
       "lastTotalCacheReadInputTokens": 0,
       "lastSessionId": "a6e4a9b9-cf76-43ad-8ea3-b68fd81d4a8f"
+    },
+    "/home/ai-config-manager": {
+      "allowedTools": [],
+      "mcpContextUris": [],
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": false,
+      "projectOnboardingSeenCount": 4,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false,
+      "exampleFiles": [],
+      "lastTotalWebSearchRequests": 0,
+      "lastCost": 0,
+      "lastAPIDuration": 0,
+      "lastToolDuration": 0,
+      "lastDuration": 518910,
+      "lastLinesAdded": 0,
+      "lastLinesRemoved": 0,
+      "lastTotalInputTokens": 0,
+      "lastTotalOutputTokens": 0,
+      "lastTotalCacheCreationInputTokens": 0,
+      "lastTotalCacheReadInputTokens": 0,
+      "lastSessionId": "9eb42bbb-1c7e-4c06-b612-9a00428e1c7f"
     }
   },
   "firstStartTime": "2025-11-10T02:46:44.194Z",

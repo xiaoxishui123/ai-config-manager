@@ -2,6 +2,36 @@
 
 > 📘 **快速上手**: [用户手册](./用户手册.md)
 
+## 🔄 **最新更新 (2025-11-10)** ⭐⭐⭐⭐⭐
+
+**服务重启完成**: 所有核心服务已成功重启并验证通过！
+
+### 重启内容
+- ✅ **Web控制台**: 端口7000，守护进程运行正常
+- ✅ **claude-code-router**: 端口3456，API版本1.0.28运行正常
+- ✅ **进程清理**: 清理了僵尸进程和冗余Claude进程
+
+### 服务状态
+- ✅ Web控制台 (PID: 285013) - http://localhost:7000
+- ✅ claude-code-router (PID: 284528) - http://127.0.0.1:3456
+- ✅ 所有端口监听正常
+- ✅ API接口响应正常
+
+**快速管理**:
+```bash
+# 重启Web控制台
+bash /home/ai-config-manager/启动CC-Switch完整版.sh restart
+
+# 重启claude-code-router
+cd /home/ai-config-manager/claude-code-router && bash start.sh restart
+
+# 查看服务日志
+tail -f /root/.ai-configs/logs/ccswitch.out
+tail -f /home/ai-config-manager/claude-code-router/logs/ccr.log
+```
+
+---
+
 ## 📖 简介
 
 **AI 配置管理器** 是一个专为 **Claude Code 中转代理切换** 设计的强大工具。

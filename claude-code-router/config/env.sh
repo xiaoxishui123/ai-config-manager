@@ -14,13 +14,13 @@ alias python="/usr/bin/python3.9"
 export CCR_CONFIG_PATH=/home/ai-config-manager/claude-code-router/config.json
 
 # Claude Code API 密钥
-export ANTHROPIC_API_KEY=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
+export ANTHROPIC_API_KEY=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
 
 # 清除可能冲突的 AUTH_TOKEN（避免与 API_KEY 冲突）
 unset ANTHROPIC_AUTH_TOKEN
 
 # OpenRouter API 密钥 (备用)
-export OPENROUTER_API_KEY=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
+export OPENROUTER_API_KEY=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
 
 echo "✅ Claude Code Router 环境变量已设置"
 echo "🐍 Python 版本: $(python3 --version)"

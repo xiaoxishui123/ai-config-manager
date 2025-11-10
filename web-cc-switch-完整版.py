@@ -18,6 +18,7 @@ from pathlib import Path
 import ssl
 import urllib.request
 import urllib.error
+import re
 
 # 尝试使用 requests，如不可用则回退到 urllib
 try:
@@ -34,6 +35,28 @@ CURRENT_CONFIG = os.path.expanduser("~/.claude/settings.json")
 STATUS_CACHE = os.path.join(CONFIG_DIR, "proxy-status.json")
 SETTINGS_FILE = os.path.join(CONFIG_DIR, "settings.json")
 SCRIPT_DIR = "/home/ai-config-manager"
+
+# ✅ 安全函数：输入验证
+def validate_config_name(name):
+    """验证配置名称，防止命令注入"""
+    if not name or not isinstance(name, str):
+        return False
+    # 只允许字母、数字、中划线、下划线和中文
+    if not re.match(r'^[\w\u4e00-\u9fa5-]+$', name):
+        return False
+    # 防止路径遍历
+    if '..' in name or '/' in name or '\\' in name:
+        return False
+    return True
+
+def validate_model_variant(variant):
+    """验证模型变体名称"""
+    if not variant or not isinstance(variant, str):
+        return False
+    # 只允许字母、数字、中划线、下划线
+    if not re.match(r'^[\w-]+$', variant):
+        return False
+    return True
 
 # 供应商预设模板
 PROVIDER_PRESETS = {
@@ -1752,13 +1775,21 @@ def api_switch():
     try:
         data = request.json
         name = data.get('name', '')
-        
+
         if not name:
             return jsonify({'success': False, 'message': '配置名称不能为空'})
-        
-        cmd = f'{SCRIPT_DIR}/config-manager.sh switch "{name}" claude'
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        
+
+        # ✅ 修复：添加输入验证，防止命令注入
+        if not validate_config_name(name):
+            return jsonify({'success': False, 'message': '配置名称格式无效（只允许字母、数字、中划线、下划线和中文）'})
+
+        # ✅ 修复：使用列表形式调用，避免 shell 注入
+        result = subprocess.run(
+            [f'{SCRIPT_DIR}/config-manager.sh', 'switch', name, 'claude'],
+            capture_output=True,
+            text=True
+        )
+
         if result.returncode == 0:
             return jsonify({
                 'success': True,
@@ -1779,13 +1810,24 @@ def api_switch_model():
         data = request.json
         name = data.get('name', '')
         model_variant = data.get('model', '')
-        
+
         if not name or not model_variant:
             return jsonify({'success': False, 'message': '配置名称和模型变体不能为空'})
-        
-        cmd = f'{SCRIPT_DIR}/config-manager.sh switch "{name}" claude --model "{model_variant}"'
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-        
+
+        # ✅ 修复：添加输入验证
+        if not validate_config_name(name):
+            return jsonify({'success': False, 'message': '配置名称格式无效'})
+
+        if not validate_model_variant(model_variant):
+            return jsonify({'success': False, 'message': '模型变体名称格式无效'})
+
+        # ✅ 修复：使用列表形式调用，避免 shell 注入
+        result = subprocess.run(
+            [f'{SCRIPT_DIR}/config-manager.sh', 'switch', name, 'claude', '--model', model_variant],
+            capture_output=True,
+            text=True
+        )
+
         if result.returncode == 0:
             return jsonify({
                 'success': True,

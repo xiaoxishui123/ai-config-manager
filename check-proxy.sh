@@ -34,8 +34,15 @@ check_proxy_health() {
             echo "offline"
             return 1
         fi
+
+        # 本地 claude-code-router 使用 /health 端点
+        local health_response=$(curl -s -m "$timeout" "${api_url%/}/health" 2>/dev/null)
+        if echo "$health_response" | grep -q '"status":"ok"'; then
+            echo "online"
+            return 0
+        fi
     fi
-    
+
     # 发送测试请求
     # 使用 Anthropic API 的 models 端点进行健康检查
     local test_url="${api_url%/}/v1/models"
@@ -72,19 +79,32 @@ test_proxy_speed() {
     local api_url="$1"
     local api_key="$2"
     local test_url="${api_url%/}/v1/models"
-    
+
+    # 检测本地服务，使用 /health 端点
+    local is_local=0
+    if [[ "$api_url" =~ ^http://127\.0\.0\.1:([0-9]+) ]] || [[ "$api_url" =~ ^http://localhost:([0-9]+) ]]; then
+        is_local=1
+        test_url="${api_url%/}/health"
+    fi
+
     # 测试3次取平均值
     local total_time=0
     local success_count=0
-    
+
     for i in {1..3}; do
         local start_time=$(date +%s%N)
-        local response=$(curl -s -m 3 \
-            -H "x-api-key: $api_key" \
-            -H "anthropic-version: 2023-06-01" \
-            "$test_url" 2>/dev/null)
+        if [ $is_local -eq 1 ]; then
+            # 本地服务不需要认证头
+            local response=$(curl -s -m 3 "$test_url" 2>/dev/null)
+        else
+            # 远程服务需要认证
+            local response=$(curl -s -m 3 \
+                -H "x-api-key: $api_key" \
+                -H "anthropic-version: 2023-06-01" \
+                "$test_url" 2>/dev/null)
+        fi
         local end_time=$(date +%s%N)
-        
+
         if [ $? -eq 0 ]; then
             local elapsed=$((($end_time - $start_time) / 1000000))  # 转换为毫秒
             total_time=$(($total_time + $elapsed))
