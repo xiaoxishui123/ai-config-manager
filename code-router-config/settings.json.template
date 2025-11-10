@@ -1,0 +1,18 @@
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.codemirror.codes/",
+    "ANTHROPIC_AUTH_TOKEN": "在这里填写你从Code Router平台获取的API密钥"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(systemctl status:*)",
+      "Read(/home/**)",
+      "Write(/home/**)",
+      "Bash(ss:*)",
+      "Bash(nginx:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
+

@@ -1,0 +1,38 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/home"],
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=512"
+      }
+    },
+    "sequential-thinking": {
+      "type": "stdio", 
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=1024"
+      }
+    },
+    "BrowserTools": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@agentdeskai/browser-tools-server@1.2.0"],
+      "env": {
+        "NODE_OPTIONS": "--max-old-space-size=1024",
+        "BROWSER_TOOLS_SERVER_PORT": "3025"
+      }
+    },
+    "magic": {
+      "type": "stdio",
+      "command": "npx", 
+      "args": ["-y", "@21st-dev/magic@latest"],
+      "env": {
+        "API_KEY": "38da2390-a0e9-4951-b2de-c904dfc26538",
+        "NODE_OPTIONS": "--max-old-space-size=1024"
+      }
+    }
+  }
+}

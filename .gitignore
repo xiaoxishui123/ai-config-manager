@@ -1,0 +1,45 @@
+# Node modules
+node_modules/
+.npm/
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.backup
+*.bak
+*.old
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Config files with sensitive data (keep example files)
+# Uncomment if you want to exclude sensitive configs:
+# config.json
+# .claude.json
+
+# Spec workflow
+.spec-workflow/
+
+# Claude directories
+.claude/

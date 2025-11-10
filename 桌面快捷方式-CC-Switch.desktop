@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=CC Switch 完整版 (后台启动)
+Comment=以后台守护方式启动 CC-Switch 完整版并打开控制台
+Exec=bash -c "bash /home/ai-config-manager/启动CC-Switch完整版.sh start && xdg-open http://127.0.0.1:7000/"
+Icon=utilities-terminal
+Terminal=false
+Categories=Utility;Development;

@@ -1,0 +1,80 @@
+═══════════════════════════════════════════════════════════════
+    AgentRouter 配置目录索引
+═══════════════════════════════════════════════════════════════
+
+📁 目录位置: /home/agentrouter-config/
+
+📋 文件清单:
+
+  1. setup-env.sh         - 启用 AgentRouter 环境变量配置
+  2. clear-env.sh         - 清除 AgentRouter 环境变量配置
+  3. test-config.sh       - 测试配置是否正确
+  4. README.md            - 完整使用说明文档
+  5. QUICK-START.md       - 快速开始指南
+  6. index.txt            - 本文件（目录索引）
+
+═══════════════════════════════════════════════════════════════
+⚡ 快速开始
+═══════════════════════════════════════════════════════════════
+
+# 第一次使用？运行测试：
+bash /home/agentrouter-config/test-config.sh
+
+# 启用 AgentRouter：
+source /home/agentrouter-config/setup-env.sh
+
+# 进入项目并启动：
+cd /your/project && claude
+
+# 使用完毕后清除：
+source /home/agentrouter-config/clear-env.sh
+
+═══════════════════════════════════════════════════════════════
+📖 查看文档
+═══════════════════════════════════════════════════════════════
+
+# 快速开始指南：
+cat /home/agentrouter-config/QUICK-START.md
+
+# 完整使用文档：
+cat /home/agentrouter-config/README.md
+
+═══════════════════════════════════════════════════════════════
+💡 推荐设置（可选）
+═══════════════════════════════════════════════════════════════
+
+在 ~/.bashrc 文件末尾添加以下别名：
+
+alias agentrouter-on='source /home/agentrouter-config/setup-env.sh'
+alias agentrouter-off='source /home/agentrouter-config/clear-env.sh'
+alias agentrouter-test='bash /home/agentrouter-config/test-config.sh'
+alias agentrouter-help='cat /home/agentrouter-config/QUICK-START.md'
+
+然后执行: source ~/.bashrc
+
+之后就可以使用简短命令了！
+
+═══════════════════════════════════════════════════════════════
+✅ 配置信息
+═══════════════════════════════════════════════════════════════
+
+API 地址: https://agentrouter.org/
+控制台: https://agentrouter.org/console/token
+文档: https://docs.agentrouter.org/
+API Key: sk-ogYXyx9U4rE8ImCB3iWgQCq1bKyzvatLP1UKZJYjaPu68I9E
+
+═══════════════════════════════════════════════════════════════
+🎯 设计特点
+═══════════════════════════════════════════════════════════════
+
+✓ 独立配置目录，不影响其他中转代理
+✓ 临时环境变量，不修改全局配置
+✓ 灵活切换，随时启用或禁用
+✓ 完整文档，详细使用说明
+✓ 测试工具，快速验证配置
+
+═══════════════════════════════════════════════════════════════
+创建日期: 2025-11-05
+版本: 1.0
+═══════════════════════════════════════════════════════════════
+
